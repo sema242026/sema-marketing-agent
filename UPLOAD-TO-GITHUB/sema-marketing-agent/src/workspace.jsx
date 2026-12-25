@@ -1,7 +1,7 @@
 import {CursorToggle} from './cursor.jsx';
 import React,{useState,useEffect,useRef} from 'react';
 import {api,toCampaign,shrink} from './api.js';
-import {currentUser} from './auth.js';
+import {currentUser,logOut} from './auth.js';
 import {askAI,makePicture} from './api.js';
 import './workspace.css';
 export const modules=[['dashboard','Dashboard','⌂'],['brain','AI Marketing Brain','✧'],['planner','Campaign Planner','▣'],['calendar','Content Calendar','▦'],['creative','Creative Studio','▧'],['ads','Ad Studio','◁'],['money','Money Check','◎'],['analytics','Analytics & Feedback','▥'],['saved','Saved Campaigns','▱'],['media','Media Library','▧'],['profile','Business Profile','▣'],['settings','Settings','⚙'],['help','Help & Support','?']];
@@ -162,7 +162,7 @@ export function Workspace({page='dashboard',Logo}){const [db,set]=useState(read)
  <Logo/>
  <nav aria-label="Main navigation">{modules.map(([id,t])=><a key={id} className={mod[0]===id?'active':''} href={'#/app/'+id} aria-current={mod[0]===id?'page':undefined}><Icon id={id}/>{t}</a>)}</nav>
  <div className="s-sidebar-wave" aria-hidden="true"/>
- <div className="s-side-bottom"><a className="s-backhome" href="#/">← Public website</a><div className="s-side-profile"><b>{initials}</b><span>{shownName}<small>{user?'Signed in':'Guest workspace'}</small></span><a href="#/app/settings" aria-label="Profile settings">⌄</a></div></div>
+ <div className="s-side-bottom"><a className="s-backhome" href="#/">← Public website</a><div className="s-side-profile"><b>{initials}</b><span style={{minWidth:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{shownName}<small>{user?'Signed in':'Guest workspace'}</small></span>{user?<button type="button" className="s-logout" style={{flexShrink:0,padding:'6px 10px',border:'1px solid #69a596',borderRadius:8,background:'transparent',color:'inherit',font:'inherit',fontSize:12,textDecoration:'none',whiteSpace:'nowrap',cursor:'pointer'}} onClick={()=>{logOut();location.hash='#/login'}}>Log out</button>:<a className="s-logout" style={{flexShrink:0,padding:'6px 10px',border:'1px solid #69a596',borderRadius:8,background:'transparent',color:'inherit',font:'inherit',fontSize:12,textDecoration:'none',whiteSpace:'nowrap',cursor:'pointer'}} href="#/login">Log in</a>}</div></div>
 </aside>
 <div className="s-main">
  <div className="s-header" style={{'--header-art':'url(/assets/redesign/'+(mod[0]==='brain'?'dashboard':mod[0])+'.webp)'}}>
