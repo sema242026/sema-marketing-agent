@@ -255,16 +255,21 @@ button.chat-float .ask-pill{display:block;width:100%;padding:8px 6px;border-radi
 @media(hover:none){.cursor-toggle{display:none}}
 @media(max-width:640px){header .nav-actions{margin-right:6px}}
 
-/* Call Sema: browser phone call */
-.call-float{position:fixed;left:18px;bottom:18px;z-index:88;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 20px;border:1px solid #d6ff5a;border-radius:999px;background:linear-gradient(180deg,#d6ff5a,#a8ee2c);color:#062a20;font-weight:800;font-size:15px;box-shadow:0 0 18px #c1fa3966,0 8px 20px #0008;cursor:pointer}
-.call-card{position:fixed;left:18px;bottom:18px;z-index:95;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(300px,calc(100vw - 36px));padding:22px 20px 20px;border:1.5px solid #8ee83f;border-radius:20px;background:linear-gradient(160deg,#0a3b2c,#041f1a);color:#f4fff9;text-align:center;box-shadow:0 0 20px #8ee83f55,0 14px 34px #000a}
-.call-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 16px #c1fa3955}
-.call-card.live img{animation:call-ring 1.4s ease-out infinite}
-.call-card b{font-size:19px}
-.call-card p{margin:0;font-size:14px;line-height:1.45;color:#d6f3e6}
-.call-go{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#d6ff5a,#a8ee2c);color:#062a20;font-weight:800;font-size:15px;cursor:pointer}
-.call-go.stop{background:#ff6b5e;color:#2b0703}
-.call-x{position:absolute;right:10px;top:6px;border:0;background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+/* Voice Agent page */
+.voice-agent{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;align-self:start}
+.voice-agent img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 16px #c1fa3955}
+.voice-agent.live img{animation:call-ring 1.4s ease-out infinite}
+.voice-state{margin:0;font-weight:700}
+.voice-go{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;min-width:200px}
+.voice-go.stop{background:#ff6b5e!important;color:#2b0703!important}
+.voice-lines{width:100%;max-height:300px;overflow:auto;text-align:left}
+.voice-lines p{margin:8px 0;padding:8px 12px;border-radius:12px;background:#ffffff10}
+.voice-lines p.mine{background:#c1fa3922}
+.voice-lines b{display:block;font-size:12px;opacity:.7}
+.voice-ready{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;border-color:#8ee83f!important}
+.voice-ready span{flex:1;min-width:0}.voice-ready small{display:block;opacity:.75}
+.voice-ready em{font-style:normal;font-weight:800;color:#c8ff3d;white-space:nowrap}
+.voice-ready .s-icon{width:28px;height:28px;flex-shrink:0}
 @keyframes call-ring{0%{box-shadow:0 0 0 0 #c1fa3999}100%{box-shadow:0 0 0 16px #c1fa3900}}
-@media(min-width:1051px){body:has(.s-app) .call-float,body:has(.s-app) .call-card{left:276px}}
-@media(max-width:640px){.call-float{left:10px;bottom:13px;min-height:48px;padding:0 16px}.call-card{left:10px;bottom:10px}}
+.s-app .voice-agent~.s-stack .s-detail span{flex-shrink:0}
+.s-app .voice-agent~.s-stack .s-detail b{min-width:0;overflow-wrap:anywhere}

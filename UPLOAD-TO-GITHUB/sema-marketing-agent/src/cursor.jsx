@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
 
 const KEY='sema-cursor';
 const read=()=>{try{return localStorage.getItem(KEY)==='on'}catch{return false}};
@@ -32,5 +33,6 @@ export function CursorLayer(){
     root.addEventListener('mouseleave',hide);
     return()=>{root.classList.remove('sema-cursor-on');el.classList.remove('show','hot','press');removeEventListener('pointermove',move);removeEventListener('pointerdown',down);removeEventListener('pointerup',up);root.removeEventListener('mouseleave',hide)};
   },[v]);
-  return <div ref={ref} className="sema-cursor" aria-hidden="true"><span className="ring r1"/><span className="ring r2"/><span className="ring r3"/><img src="/assets/cursor.png" alt="" width="56" height="56"/></div>;
+  // Kept outside #root: the side panel zooms #root, which would drag the cursor away from the real pointer.
+  return createPortal(<div ref={ref} className="sema-cursor" aria-hidden="true"><span className="ring r1"/><span className="ring r2"/><span className="ring r3"/><img src="/assets/cursor.png" alt="" width="56" height="56"/></div>,document.body);
 }
