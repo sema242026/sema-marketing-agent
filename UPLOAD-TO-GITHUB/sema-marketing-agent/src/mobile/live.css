@@ -1,0 +1,8 @@
+.busy{display:flex;gap:10px;align-items:center;color:var(--lime);font-size:14px}
+.busy i{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plain{padding-left:18px;font-size:14px;line-height:1.5;margin:4px 0}
+#draft{width:100%;box-sizing:border-box;line-height:1.5}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.post img{object-fit:cover}
+img.preview{width:100%;border-radius:12px}
