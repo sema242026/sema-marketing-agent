@@ -212,3 +212,7 @@
 .s-app.s-reduced .s-header:before,.s-app.s-reduced h1{animation:none}
 .s-app .s-head-right{background:#04201fd9;border:1px solid #2f6a62;border-radius:999px;padding:4px 6px 4px 14px}
 .s-app.s-route-dashboard .s-header:before,.s-app.s-route-brain .s-header:before{width:31%}
+
+/* Fix: the public header's nav rule (max-width:1050px) was pushing the app menu off screen */
+.s-sidebar nav{top:auto!important;left:auto;right:auto;padding:0}
+.s-sidebar nav.open,.s-sidebar nav{grid-template-columns:none}

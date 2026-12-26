@@ -10,13 +10,15 @@
     "test": "node tests/smoke.mjs"
   },
   "dependencies": {
-    "react": "^19.0.0",
-    "gsap": "^3.15.1",
     "@gsap/react": "^2.1.2",
-    "react-dom": "^19.0.0"
+    "@vapi-ai/web": "^3.1.1",
+    "gsap": "^3.15.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "retell-client-js-sdk": "^4.0.0"
   },
   "devDependencies": {
-    "vite": "^6.0.0",
-    "@vitejs/plugin-react": "^4.3.4"
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
   }
 }

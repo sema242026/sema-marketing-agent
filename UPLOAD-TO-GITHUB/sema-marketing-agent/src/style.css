@@ -42,3 +42,8 @@
 .demo-section h2 em{font-style:normal;color:var(--lime)}
 .demo-section p{color:var(--muted);margin:0 0 22px}
 .demo-section video{width:min(1100px,100%);aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px #0009;display:block;margin:0 auto}
+
+.new-team .team-photo{width:48%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:14px;flex-shrink:0}
+.new-team>div{min-width:0}
+@media(max-width:1050px){.new-team .team-photo{width:80%;align-self:center}}
+@media(max-width:640px){.new-team{flex-direction:column;align-items:stretch}.new-team .team-photo{width:100%;aspect-ratio:1}}

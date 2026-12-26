@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {api} from './api.js';
+import {CallSema} from './call.jsx';
 
 // The anon key is public by design; the chat function enforces its own daily limits.
 const URL_CHAT='https://pqpwjcjagdusvvwbcbdx.supabase.co/functions/v1/chat';
@@ -180,7 +181,11 @@ export function Chat(){
   }
   const close=()=>{setCall(false);setOpen(false)};
   return <>
-    {!open&&<button className="chat-float" onClick={()=>{setCall(true);setOpen(true)}} aria-label="Open side panel" title="Open side panel"><PanelIcon/></button>}
+    <CallSema/>
+    {!open&&<button type="button" className="chat-float" onClick={()=>{setCall(true);setOpen(true)}} aria-label="Ask Sema, your marketing co-pilot">
+      <img src="/assets/sema-robot.webp" alt="" width="360" height="360"/>
+      <span className="ask-box"><b>Sema AI</b><small>Your Marketing<br/>Co-Pilot</small><span className="ask-pill">Ask Sema →</span></span>
+    </button>}
     {open&&createPortal(<section className={'chat-panel'+(call?' calling':'')} role="dialog" aria-label="Sema Studio">
       <div className="chat-head"><span><Spark/> Sema Studio</span><span><button type="button" className="chat-talk" onClick={()=>setCall(!call)}>{call?'💬 Chat':'🎙 Talk'}</button><button type="button" className="chat-close" onClick={close} aria-label="Close side panel" title="Close side panel"><PanelIcon/></button></span></div>
       <div className="studio">
